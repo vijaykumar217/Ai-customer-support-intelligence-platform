@@ -8,6 +8,65 @@ This project implements a customer support operations platform using a custom AI
 
 The AI agent can retrieve relevant knowledge, investigate ticket information, and propose ticket updates. Proposed updates require human approval before execution.
 
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TB
+    U[Customer / Support Administrator]
+
+    subgraph Frontend
+        UI[Streamlit Frontend]
+        CHAT[Customer Support Chat]
+        OPS[Operations Dashboard]
+        APPROVAL[Approval Dashboard]
+        UI --> CHAT
+        UI --> OPS
+        UI --> APPROVAL
+    end
+
+    subgraph Backend
+        API[FastAPI REST API]
+        AUTH[Authentication & RBAC]
+        AGENT[Customer Support Agent]
+        TC[Tool Calling Service]
+        RW[Resolution Workflow]
+    end
+
+    subgraph AI Services
+        LLM[Groq LLM API]
+        RAG[Retrieval Service]
+        EMB[Sentence Transformers]
+        QD[(Qdrant Vector Database)]
+    end
+
+    subgraph Database
+        DB[(PostgreSQL)]
+        TICKETS[Tickets & Conversations]
+        ACTIONS[Resolution Actions]
+        REQUESTS[Approval Requests]
+        DB --- TICKETS
+        DB --- ACTIONS
+        DB --- REQUESTS
+    end
+
+    U --> UI
+    UI --> API
+    API --> AUTH
+    AUTH --> AGENT
+    AGENT --> TC
+    TC <--> LLM
+    TC --> RAG
+    RAG --> EMB
+    EMB --> QD
+    TC --> RW
+    RW --> ACTIONS
+    RW --> REQUESTS
+    API <--> DB
+    RW <--> DB
+```
+
+
 ## Features
 
 - **AI Customer Support Agent:** Processes customer questions and coordinates support tools.
