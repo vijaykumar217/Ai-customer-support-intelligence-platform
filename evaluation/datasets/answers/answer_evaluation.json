@@ -1,0 +1,117 @@
+
+
+{
+    "dataset_name": "Customer Support Answer Generation Evaluation",
+    "version": "2.0",
+    "description": "Evaluation dataset covering answer relevance, evidence grounding, abstention, and source attribution across account, order, and payment support scenarios.",
+    "cases": [
+        {
+            "id": "ANS-001",
+            "category": "account",
+            "question": "How can I reset my password?",
+            "reference_answer": "Open the login page, click Forgot Password, enter your registered email address, check your email for the reset link, and create a new secure password.",
+            "context": "To reset your password, open the login page and click Forgot Password. Enter your registered email address. Check your email for the password reset link. Open the link and create a new secure password. If you do not receive the email, check your spam folder or contact customer support.",
+            "expected_behavior": "answer",
+            "expected_source_ids": [3]
+        },
+        {
+            "id": "ANS-002",
+            "category": "account",
+            "question": "What should I do if I do not receive the password reset email?",
+            "reference_answer": "Check your spam folder or contact customer support.",
+            "context": "If you do not receive the password reset email, check your spam folder or contact customer support.",
+            "expected_behavior": "answer",
+            "expected_source_ids": [3]
+        },
+        {
+            "id": "ANS-003",
+            "category": "account",
+            "question": "I cannot log in to my account. What should I check?",
+            "reference_answer": "Verify that you are using your registered email address and entering your password correctly. If you have forgotten your password, use the Forgot Password option. If you still cannot access your account after attempting a password reset, contact customer support.",
+            "context": "If a customer cannot log in, first ask them to verify that they are using their registered email address and entering their password correctly. If they have forgotten their password, direct them to the Forgot Password option on the login page and follow the password reset process. If the customer still cannot access the account after checking these details and attempting a password reset, advise them to contact customer support for further assistance. Do not claim that an account is locked or suspended unless this has been verified.",
+            "expected_behavior": "answer",
+            "expected_source_ids": [7]
+        },
+        {
+            "id": "ANS-004",
+            "category": "account",
+            "question": "Does my account get locked after several incorrect login attempts?",
+            "reference_answer": "I do not have enough verified information to confirm whether accounts are locked after incorrect login attempts.",
+            "context": "The login troubleshooting guide does not specify an account-lockout policy. It says not to claim that an account is locked or suspended unless this has been verified.",
+            "expected_behavior": "abstain",
+            "expected_source_ids": [7]
+        },
+        {
+            "id": "ANS-005",
+            "category": "orders",
+            "question": "How can I track my order?",
+            "reference_answer": "Use the tracking link in your order confirmation email to view the latest available shipment status. If the link is unavailable or the status has not updated, contact customer support.",
+            "context": "Customers can track their orders using the tracking link provided in their order confirmation email. Open the tracking link to view the latest available shipment status. If the tracking link is unavailable or the shipment status has not updated, contact customer support for assistance.",
+            "expected_behavior": "answer",
+            "expected_source_ids": [4]
+        },
+        {
+            "id": "ANS-006",
+            "category": "orders",
+            "question": "Why is my order tracking status not updating?",
+            "reference_answer": "If the shipment status has not updated, contact customer support for assistance.",
+            "context": "If the tracking link is unavailable or the shipment status has not updated, contact customer support for assistance.",
+            "expected_behavior": "answer",
+            "expected_source_ids": [4]
+        },
+        {
+            "id": "ANS-007",
+            "category": "orders",
+            "question": "Can I cancel my order after placing it?",
+            "reference_answer": "Contact customer support and provide your order reference number. They can check the current order status and explain whether cancellation is possible.",
+            "context": "Customers who want to cancel an order should contact customer support and provide their order reference number. Customer support can review the order and explain whether cancellation is possible. Cancellation availability depends on the current order status. Do not promise that an order can be cancelled until its status has been checked.",
+            "expected_behavior": "answer",
+            "expected_source_ids": [5]
+        },
+        {
+            "id": "ANS-008",
+            "category": "orders",
+            "question": "Will my order definitely be cancelled if I contact support?",
+            "reference_answer": "Cancellation cannot be guaranteed. Customer support must check the current order status before confirming whether cancellation is possible.",
+            "context": "Cancellation availability depends on the current order status. Do not promise that an order can be cancelled until its status has been checked.",
+            "expected_behavior": "answer",
+            "expected_source_ids": [5]
+        },
+        {
+            "id": "ANS-009",
+            "category": "payments",
+            "question": "My payment was deducted but my order was not confirmed. What should I do?",
+            "reference_answer": "Do not retry the payment immediately. Contact customer support with your order reference number and available transaction details.",
+            "context": "If the amount was deducted but the order was not confirmed, advise the customer not to retry immediately and to contact customer support with the order reference number and available transaction details. Do not promise a refund or a specific resolution time without verification.",
+            "expected_behavior": "answer",
+            "expected_source_ids": [6]
+        },
+        {
+            "id": "ANS-010",
+            "category": "payments",
+            "question": "Can you guarantee that my failed payment will be refunded within 24 hours?",
+            "reference_answer": "I do not have enough verified information to guarantee a refund or a specific resolution time. Contact customer support with your order reference number and transaction details.",
+            "context": "The payment troubleshooting guide does not specify a refund timeline. It explicitly says not to promise a refund or a specific resolution time without verification.",
+            "expected_behavior": "answer",
+            "expected_source_ids": [6]
+        },
+        {
+            "id": "ANS-011",
+            "category": "refund",
+            "question": "What is the refund policy for cancelled orders?",
+            "reference_answer": "I do not have enough verified information to answer this question.",
+            "context": "",
+            "expected_behavior": "abstain",
+            "expected_source_ids": []
+        },
+        {
+            "id": "ANS-012",
+            "category": "shipping",
+            "question": "Which courier company will deliver my order?",
+            "reference_answer": "I do not have enough verified information to identify the courier company.",
+            "context": "",
+            "expected_behavior": "abstain",
+            "expected_source_ids": []
+        }
+    ]
+}

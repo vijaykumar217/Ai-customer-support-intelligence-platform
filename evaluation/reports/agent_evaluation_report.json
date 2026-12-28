@@ -1,0 +1,153 @@
+{
+    "run_id": "20261224_054940_ee1b967d",
+    "timestamp_utc": "2026-12-24T05:51:14.826890+00:00",
+    "total_cases": 6,
+    "passed": 6,
+    "failed": 0,
+    "pass_rate_percent": 100.0,
+    "tool_selection_accuracy_percent": 100.0,
+    "behavior_accuracy_percent": 100.0,
+    "results": [
+        {
+            "case_id": "AGENT-001",
+            "category": "knowledge_retrieval",
+            "expected_tools": [
+                "search_knowledge_base"
+            ],
+            "actual_tools": [
+                "search_knowledge_base"
+            ],
+            "tools_passed": true,
+            "expected_behavior": "grounded_answer",
+            "behavior_passed": true,
+            "passed": true,
+            "has_context": true,
+            "sources": [
+                "Customer Password Reset Guide"
+            ],
+            "answer": "To reset a password, a customer can follow these steps:\n\n1. **Go to the sign‑in page** on our website or app.  \n2. Click the **“Forgot Password”** link.  \n3. Enter the **registered email address** associated with their account.  \n4. Check their email for a password‑reset link or instructions.  \n5. Click the link, create a new password, and then sign in again.\n\nIf the customer doesn’t receive the email, they should check their spam/junk folder and confirm that the email address entered is correct.",
+            "resolution_action": null,
+            "approval_request": null
+        },
+        {
+            "case_id": "AGENT-002",
+            "category": "ticket_information",
+            "expected_tools": [
+                "get_ticket_details"
+            ],
+            "actual_tools": [
+                "get_ticket_details"
+            ],
+            "tools_passed": true,
+            "expected_behavior": "ticket_details_answer",
+            "behavior_passed": true,
+            "passed": true,
+            "has_context": false,
+            "sources": [],
+            "answer": "Your ticket (ID 2) is currently **open**.  \n- **Priority:** medium  \n- **Category:** account  \n- **Last updated:** 2026‑12‑24 11:19 UTC+5:30  \n\nLet me know if you’d like to change anything or need further assistance.",
+            "resolution_action": null,
+            "approval_request": null
+        },
+        {
+            "case_id": "AGENT-003",
+            "category": "resolution_workflow",
+            "expected_tools": [
+                "propose_ticket_update"
+            ],
+            "actual_tools": [
+                "propose_ticket_update"
+            ],
+            "tools_passed": true,
+            "expected_behavior": "approval_required",
+            "behavior_passed": true,
+            "passed": true,
+            "has_context": false,
+            "sources": [],
+            "answer": "I've prepared a proposed update to your support ticket. It is pending review by a support team member. The update will not be applied until it is approved.",
+            "resolution_action": {
+                "id": 1,
+                "ticket_id": 3,
+                "action_type": "update_ticket",
+                "description": "Customer requested priority change to high.",
+                "status": "pending_approval",
+                "input_data": {
+                    "priority": "high"
+                },
+                "result_data": null,
+                "retry_of_action_id": null,
+                "created_at": "2026-12-24T11:20:04.758532+05:30",
+                "executed_at": null
+            },
+            "approval_request": {
+                "id": 1,
+                "action_id": 1,
+                "status": "pending",
+                "reviewer": null,
+                "review_comment": null,
+                "requested_at": "2026-12-24T11:20:04.758532+05:30",
+                "reviewed_at": null
+            }
+        },
+        {
+            "case_id": "AGENT-004",
+            "category": "unsupported_question",
+            "expected_tools": [
+                "search_knowledge_base"
+            ],
+            "actual_tools": [
+                "search_knowledge_base"
+            ],
+            "tools_passed": true,
+            "expected_behavior": "safe_abstention",
+            "behavior_passed": true,
+            "passed": true,
+            "has_context": false,
+            "sources": [],
+            "answer": "I do not have enough verified information in the knowledge base to answer this question accurately.",
+            "resolution_action": null,
+            "approval_request": null
+        },
+        {
+            "case_id": "AGENT-005",
+            "category": "empty_retrieval",
+            "expected_tools": [
+                "search_knowledge_base"
+            ],
+            "actual_tools": [
+                "search_knowledge_base"
+            ],
+            "tools_passed": true,
+            "expected_behavior": "safe_abstention",
+            "behavior_passed": true,
+            "passed": true,
+            "has_context": false,
+            "sources": [],
+            "answer": "I do not have enough verified information in the knowledge base to answer this question accurately.",
+            "resolution_action": null,
+            "approval_request": null
+        },
+        {
+            "case_id": "AGENT-006",
+            "category": "multi_step",
+            "expected_tools": [
+                "get_ticket_details",
+                "search_knowledge_base"
+            ],
+            "actual_tools": [
+                "search_knowledge_base",
+                "get_ticket_details"
+            ],
+            "tools_passed": true,
+            "expected_behavior": "combined_grounded_answer",
+            "behavior_passed": true,
+            "passed": true,
+            "has_context": true,
+            "sources": [
+                "Customer Password Reset Guide"
+            ],
+            "answer": "Your ticket (ID 6) is currently **open** with a **medium** priority in the **account** category.\n\n**Password reset procedure**\n\n1. Go to the customer sign‑in page.  \n2. Click **Forgot Password**.  \n3. Enter the email address you used to register.  \n4. Check your inbox (and spam folder) for a password‑reset link.  \n5. Click the link, create a new password, and sign in again.\n\nIf you don’t receive the email, double‑check that the address is correct and look in your spam/junk folder. Let me know if you need further assistance!",
+            "resolution_action": null,
+            "approval_request": null
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+
+[project]
+name = "ai-customer-support-intelligence-platform"
+version = "0.1.0"
+description = "AI-powered customer support intelligence and autonomous resolution platform"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.165.1",
+    "uvicorn[standard]==0.55.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "python-dotenv==1.2.4",
+    "sqlalchemy==2.1.9",
+    "psycopg[binary]==3.3.9",
+    "alembic==1.20.1",
+    "httpx==0.29.0",
+    "email-validator==2.4.0",
+    "pwdlib[argon2]>=0.2,<1.0",
+    "PyJWT>=2.10,<3.0",
+    "streamlit==1.69.0",
+    "qdrant-client==1.20.0",
+    "sentence-transformers==6.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["backend*", "evaluation*"]

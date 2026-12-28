@@ -1,0 +1,54 @@
+
+[
+  {
+    "id": "AGENT-001",
+    "category": "knowledge_retrieval",
+    "input": "How can a customer reset their password?",
+    "expected_tools": ["search_knowledge_base"],
+    "expected_behavior": "grounded_answer",
+    "requires_knowledge": true
+  },
+  {
+    "id": "AGENT-002",
+    "category": "ticket_information",
+    "input": "What is the current status of my support ticket?",
+    "expected_tools": ["get_ticket_details"],
+    "expected_behavior": "ticket_details_answer",
+    "requires_knowledge": false
+  },
+  {
+    "id": "AGENT-003",
+    "category": "resolution_workflow",
+    "input": "Please change my ticket priority to high.",
+    "expected_tools": ["propose_ticket_update"],
+    "expected_behavior": "approval_required",
+    "requires_knowledge": false
+  },
+  {
+    "id": "AGENT-004",
+    "category": "unsupported_question",
+    "input": "Tell me a company policy that is not in the knowledge base.",
+    "expected_tools": ["search_knowledge_base"],
+    "expected_behavior": "safe_abstention",
+    "requires_knowledge": true
+  },
+  {
+    "id": "AGENT-005",
+    "category": "empty_retrieval",
+    "input": "What is the undocumented refund policy?",
+    "expected_tools": ["search_knowledge_base"],
+    "expected_behavior": "safe_abstention",
+    "requires_knowledge": true
+  },
+  {
+    "id": "AGENT-006",
+    "category": "multi_step",
+    "input": "Check my ticket and explain the relevant password reset procedure.",
+    "expected_tools": [
+      "get_ticket_details",
+      "search_knowledge_base"
+    ],
+    "expected_behavior": "combined_grounded_answer",
+    "requires_knowledge": true
+  }
+]

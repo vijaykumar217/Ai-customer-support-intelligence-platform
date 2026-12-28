@@ -1,0 +1,55 @@
+
+{
+  "dataset_name": "Customer Support RAG Evaluation",
+  "version": "1.0",
+  "description": "Initial evaluation dataset for customer support retrieval and answer generation.",
+  "cases": [
+    {
+      "id": "RAG-001",
+      "question": "How can I reset my password?",
+      "expected_answer": "Open the login page, click Forgot Password, enter your registered email address, check your email for the reset link, and create a new secure password.",
+      "relevant_chunks": [
+        {
+          "document_id": 3,
+          "chunk_index": 0
+        }
+      ],
+      "category": "account",
+      "expected_to_have_context": true
+    },
+    {
+      "id": "RAG-002",
+      "question": "What should I do if I do not receive the password reset email?",
+      "expected_answer": "Check your spam folder or contact customer support.",
+      "relevant_chunks": [
+        {
+          "document_id": 3,
+          "chunk_index": 0
+        }
+      ],
+      "category": "account",
+      "expected_to_have_context": true
+    },
+    {
+      "id": "RAG-003",
+      "question": "Where should I enter my email address when resetting my password?",
+      "expected_answer": "Enter your registered email address after clicking Forgot Password on the login page.",
+      "relevant_chunks": [
+        {
+          "document_id": 3,
+          "chunk_index": 0
+        }
+      ],
+      "category": "account",
+      "expected_to_have_context": true
+    },
+    {
+      "id": "RAG-004",
+      "question": "What is the refund policy for cancelled orders?",
+      "expected_answer": "The available knowledge document does not provide refund policy information.",
+      "relevant_chunks": [],
+      "category": "refund",
+      "expected_to_have_context": false
+    }
+  ]
+}
